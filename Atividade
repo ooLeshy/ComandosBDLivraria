@@ -1,0 +1,71 @@
+CREATE TABLE Livros (
+    codigo INTEGER PRIMARY KEY,
+    titulo TEXT NOT NULL,
+    autor TEXT NOT NULL,
+    preco REAL
+);
+
+CREATE TABLE Autores (
+    id_autor INTEGER PRIMARY KEY,
+    nome TEXT NOT NULL,
+    nacionalidade TEXT
+);
+
+CREATE TABLE Editoras (
+    id_editora INTEGER PRIMARY KEY,
+    nome_editora TEXT NOT NULL
+);
+
+ALTER TABLE Livros ADD COLUMN ano_publicacao INTEGER;
+
+ALTER TABLE Livros RENAME COLUMN preco TO valor_livro;
+
+DROP TABLE Editoras;
+
+INSERT INTO Autores (id_autor, nome, nacionalidade) VALUES
+(1, 'Machado de Assis', 'Brasileira'),
+(2, 'Clarice Lispector', 'Brasileira'),
+(3, 'J.K. Rowling', 'Britânica');
+
+INSERT INTO Livros (codigo, titulo, autor, valor_livro, ano_publicacao) VALUES
+(1, 'Dom Casmurro', 'Machado de Assis', 45.90, 1899),
+(2, 'Memórias Póstumas de Brás Cubas', 'Machado de Assis', 39.90, 1881),
+(3, 'A Hora da Estrela', 'Clarice Lispector', 35.50, 1977),
+(4, 'Perto do Coração Selvagem', 'Clarice Lispector', 42.75, 1943),
+(5, 'Harry Potter e a Pedra Filosofal', 'J.K. Rowling', 59.90, 1997),
+(6, 'O Alienista', 'Machado de Assis', 29.50, 1882),
+(7, 'Harry Potter e o Prisioneiro de Azkaban', 'J.K. Rowling', 62.00, 1999);
+
+UPDATE Livros SET valor_livro = valor_livro * 1.1 WHERE codigo = 3;
+
+UPDATE Autores SET nacionalidade = 'Ucraniana' WHERE nome = 'Clarice Lispector';
+
+DELETE FROM Autores WHERE nome = 'J.K. Rowling';
+
+DELETE FROM Livros WHERE valor_livro < 30;
+
+SELECT * FROM Livros;
+
+SELECT titulo, autor FROM Livros;
+
+SELECT * FROM Autores;
+
+SELECT * FROM Livros WHERE autor = 'Machado de Assis';
+
+SELECT * FROM Livros WHERE valor_livro > 50;
+
+SELECT * FROM Livros LIMIT 2;
+
+SELECT * FROM Livros ORDER BY valor_livro ASC;
+
+SELECT * FROM Livros ORDER BY valor_livro DESC LIMIT 2;
+
+SELECT * FROM Autores ORDER BY nome LIMIT 3;
+
+SELECT COUNT(*) AS total_livros FROM Livros;
+
+SELECT SUM(valor_livro) AS valor_total FROM Livros;
+
+SELECT AVG(valor_livro) AS media_precos FROM Livros;
+
+SELECT MAX(valor_livro) AS livro_mais_caro, MIN(valor_livro) AS livro_mais_barato FROM Livros;
